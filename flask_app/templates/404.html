@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Page Not Found{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 text-center">
+        <h1 class="glow-text mb-4" style="font-size: 5rem;">
+            <span class="text-neon-danger">404</span>
+        </h1>
+        <h2 class="mb-3 text-neon-secondary">Page Not Found</h2>
+        <p class="lead text-secondary mb-4">
+            The page you are looking for doesn't exist or has been moved.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go Home
+            </a>
+            <button onclick="history.back()" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Go Back
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

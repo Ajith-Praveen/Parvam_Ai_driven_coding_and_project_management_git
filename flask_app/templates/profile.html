@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Iron Man Student Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="glow-text" style="font-size: 2rem;">
+            <i class="fas fa-user-circle"></i> My Profile
+        </h1>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('auth.edit_profile') }}" class="btn btn-secondary float-right">
+            <i class="fas fa-edit"></i> Edit Profile
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card border-neon">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user"></i> Account Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-2">
+                    <strong class="text-neon-secondary">Username:</strong><br>
+                    {{ user.username }}
+                </p>
+                <p class="mb-2">
+                    <strong class="text-neon-secondary">Email:</strong><br>
+                    <a href="mailto:{{ user.email }}" class="text-neon-primary">{{ user.email }}</a>
+                </p>
+                <p class="mb-2">
+                    <strong class="text-neon-secondary">Role:</strong><br>
+                    <span class="badge badge-primary">{{ user.role|upper }}</span>
+                </p>
+                <p class="mb-0">
+                    <strong class="text-neon-secondary">Status:</strong><br>
+                    <span class="badge {% if user.is_active %}badge-success{% else %}badge-danger{% endif %}">
+                        {% if user.is_active %}ACTIVE{% else %}INACTIVE{% endif %}
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    {% if student %}
+        <div class="col-lg-6">
+            <div class="card border-neon">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-book"></i> Academic Information</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">
+                        <strong class="text-neon-secondary">Roll Number:</strong><br>
+                        <span class="badge badge-primary">{{ student.roll_number }}</span>
+                    </p>
+                    <p class="mb-2">
+                        <strong class="text-neon-secondary">Department:</strong><br>
+                        {{ student.department }}
+                    </p>
+                    <p class="mb-2">
+                        <strong class="text-neon-secondary">Semester:</strong><br>
+                        <strong style="color: #ffd700;">{{ student.semester }}</strong>
+                    </p>
+                    <p class="mb-0">
+                        <strong class="text-neon-secondary">GPA:</strong><br>
+                        <strong style="color: #ff3d00;">{{ "%.2f"|format(student.gpa) }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% if student %}
+    <div class="row mt-4">
+        <div class="col-lg-12">
+            <div class="card border-neon">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> Contact & Address</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <strong class="text-neon-secondary">Phone:</strong><br>
+                                {% if student.phone %}
+                                    <a href="tel:{{ student.phone }}" class="text-neon-primary">{{ student.phone }}</a>
+                                {% else %}
+                                    <span class="text-secondary">Not provided</span>
+                                {% endif %}
+                            </p>
+                            <p class="mb-0">
+                                <strong class="text-neon-secondary">City:</strong><br>
+                                {{ student.city or 'Not provided' }}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <strong class="text-neon-secondary">Country:</strong><br>
+                                {{ student.country or 'Not provided' }}
+                            </p>
+                            <p class="mb-0">
+                                <strong class="text-neon-secondary">Postal Code:</strong><br>
+                                {{ student.postal_code or 'Not provided' }}
+                            </p>
+                        </div>
+                    </div>
+                    {% if student.address %}
+                        <p class="mt-3 mb-0">
+                            <strong class="text-neon-secondary">Address:</strong><br>
+                            {{ student.address }}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="card border-neon">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-clock"></i> Account Timestamps</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-1">
+                    <strong class="text-neon-secondary">Created:</strong>
+                    {{ user.created_at.strftime('%d %B %Y at %I:%M %p') }}
+                </p>
+                <p class="mb-0">
+                    <strong class="text-neon-secondary">Last Updated:</strong>
+                    {{ user.updated_at.strftime('%d %B %Y at %I:%M %p') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

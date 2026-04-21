@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-3 mb-3">
+      <h4>Overview</h4>
+      <p>Total students: <strong>{{ total_students or 0 }}</strong></p>
+      <p>Average marks: <strong>{{ avg_marks or 'N/A' }}</strong></p>
+      <canvas id="classChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h5>Quick actions</h5>
+      <p><a class="btn btn-sm btn-outline-light" href="/students">Manage students</a></p>
+      <p><a class="btn btn-sm btn-outline-light" href="/reports">Generate reports</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

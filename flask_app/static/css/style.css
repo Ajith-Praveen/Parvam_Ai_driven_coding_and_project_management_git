@@ -1,0 +1,647 @@
+/* ============================================================
+   IRON MAN NEON THEME - Student Portal
+   Dark background with neon red/gold/orange effects
+============================================================ */
+
+:root {
+    --primary-neon: #ff3d00;
+    --secondary-neon: #ffd700;
+    --tertiary-neon: #ff6b00;
+    --danger-neon: #ff0055;
+    --success-neon: #00ff00;
+    --info-neon: #00d4ff;
+    --dark-bg: #0a0e27;
+    --darker-bg: #05070f;
+    --card-bg: #0f1629;
+    --border-color: #1a2040;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --shadow-neon: 0 0 20px rgba(255, 61, 0, 0.5);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+============================================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-neon);
+    border-radius: 5px;
+    box-shadow: var(--shadow-neon);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-neon);
+}
+
+/* ============================================================
+   NAVIGATION BAR
+============================================================ */
+
+nav {
+    background: linear-gradient(to right, var(--darker-bg), var(--card-bg));
+    border-bottom: 2px solid var(--primary-neon);
+    box-shadow: 0 0 30px rgba(255, 61, 0, 0.3), inset 0 0 20px rgba(255, 61, 0, 0.1);
+    padding: 0.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--secondary-neon) 0%, var(--primary-neon) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(255, 61, 0, 0.5);
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: 2px;
+}
+
+nav .navbar-brand::before {
+    content: '⚡ ';
+}
+
+nav .navbar-brand::after {
+    content: ' ⚡';
+}
+
+nav .nav-link {
+    color: var(--text-primary) !important;
+    margin: 0 15px;
+    position: relative;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+nav .nav-link:hover {
+    color: var(--secondary-neon) !important;
+    text-shadow: 0 0 15px var(--primary-neon);
+}
+
+nav .nav-link:hover::after {
+    width: 100%;
+}
+
+nav .nav-link.active {
+    color: var(--secondary-neon) !important;
+    text-shadow: 0 0 15px var(--primary-neon);
+}
+
+nav .nav-link.active::after {
+    width: 100%;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.btn {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-neon) 0%, var(--tertiary-neon) 100%);
+    color: white;
+    box-shadow: var(--shadow-neon), inset 0 0 10px rgba(255, 61, 0, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 40px rgba(255, 61, 0, 0.8), inset 0 0 20px rgba(255, 61, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--secondary-neon) 0%, #ffaa00 100%);
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-neon) 0%, #00cc00 100%);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+}
+
+.btn-success:hover {
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-neon) 0%, #ff0040 100%);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 0 40px rgba(255, 0, 85, 0.8);
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--info-neon) 0%, #00aaff 100%);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-info:hover {
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   FORMS & INPUTS
+============================================================ */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    color: var(--secondary-neon);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    background: rgba(15, 22, 41, 0.8);
+    border-color: var(--primary-neon);
+    color: var(--text-primary);
+    box-shadow: 0 0 20px rgba(255, 61, 0, 0.3), inset 0 0 10px rgba(255, 61, 0, 0.1);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-control:hover {
+    border-color: var(--tertiary-neon);
+}
+
+/* ============================================================
+   CARDS
+============================================================ */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(255, 61, 0, 0.1), inset 0 0 10px rgba(255, 61, 0, 0.05);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 40px rgba(255, 61, 0, 0.3), inset 0 0 15px rgba(255, 61, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, rgba(255, 61, 0, 0.1) 0%, rgba(255, 107, 0, 0.05) 100%);
+    border-bottom: 2px solid var(--primary-neon);
+    color: var(--secondary-neon);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    background: rgba(255, 61, 0, 0.05);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem;
+}
+
+/* ============================================================
+   ALERTS
+============================================================ */
+
+.alert {
+    border-radius: 5px;
+    border: none;
+    padding: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: rgba(0, 255, 0, 0.1);
+    border-left: 4px solid var(--success-neon);
+    color: var(--success-neon);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+}
+
+.alert-danger {
+    background: rgba(255, 0, 85, 0.1);
+    border-left: 4px solid var(--danger-neon);
+    color: var(--danger-neon);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+}
+
+.alert-warning {
+    background: rgba(255, 215, 0, 0.1);
+    border-left: 4px solid var(--secondary-neon);
+    color: var(--secondary-neon);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.alert-info {
+    background: rgba(0, 212, 255, 0.1);
+    border-left: 4px solid var(--info-neon);
+    color: var(--info-neon);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+/* ============================================================
+   TABLES
+============================================================ */
+
+.table {
+    color: var(--text-primary);
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--primary-neon);
+    background: rgba(255, 61, 0, 0.1);
+    color: var(--secondary-neon);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 61, 0, 0.1);
+    box-shadow: inset 0 0 10px rgba(255, 61, 0, 0.1);
+}
+
+.table td {
+    padding: 1rem;
+}
+
+/* ============================================================
+   BADGES
+============================================================ */
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, var(--primary-neon) 0%, var(--tertiary-neon) 100%);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 61, 0, 0.5);
+}
+
+.badge-success {
+    background: linear-gradient(135deg, var(--success-neon) 0%, #00cc00 100%);
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, var(--danger-neon) 0%, #ff0040 100%);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+}
+
+/* ============================================================
+   DASHBOARD STATS
+============================================================ */
+
+.stat-box {
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 61, 0, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-box:hover::before {
+    opacity: 1;
+}
+
+.stat-box:hover {
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 40px rgba(255, 61, 0, 0.3), inset 0 0 15px rgba(255, 61, 0, 0.1);
+    transform: translateY(-10px);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--secondary-neon) 0%, var(--primary-neon) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0.5rem 0;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   MODALS
+============================================================ */
+
+.modal-content {
+    background: var(--card-bg);
+    border: 2px solid var(--primary-neon);
+    box-shadow: 0 0 50px rgba(255, 61, 0, 0.4), inset 0 0 20px rgba(255, 61, 0, 0.1);
+}
+
+.modal-header {
+    border-bottom: 2px solid var(--primary-neon);
+    background: rgba(255, 61, 0, 0.1);
+}
+
+.modal-title {
+    color: var(--secondary-neon);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-body {
+    color: var(--text-primary);
+}
+
+.close {
+    color: var(--secondary-neon);
+}
+
+/* ============================================================
+   PAGINATION
+============================================================ */
+
+.pagination {
+    justify-content: center;
+}
+
+.page-link {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--secondary-neon);
+    transition: var(--transition);
+}
+
+.page-link:hover {
+    background: var(--primary-neon);
+    border-color: var(--primary-neon);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 61, 0, 0.5);
+}
+
+.page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary-neon) 0%, var(--tertiary-neon) 100%);
+    border-color: var(--primary-neon);
+    box-shadow: var(--shadow-neon);
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 61, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 61, 0, 0.8);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 61, 0, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 61, 0, 0.8);
+    }
+}
+
+.glow-text {
+    animation: glow 2s infinite;
+}
+
+/* ============================================================
+   UTILITY CLASSES
+============================================================ */
+
+.text-neon-primary {
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+.text-neon-secondary {
+    color: var(--secondary-neon);
+    text-shadow: 0 0 10px var(--secondary-neon);
+}
+
+.border-neon {
+    border: 2px solid var(--primary-neon) !important;
+    box-shadow: inset 0 0 10px rgba(255, 61, 0, 0.1);
+}
+
+.bg-dark-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.text-truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+============================================================ */
+
+@media (max-width: 768px) {
+    nav .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    nav .nav-link {
+        margin: 5px 10px;
+        font-size: 0.9rem;
+    }
+
+    .stat-box {
+        margin-bottom: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .stat-box {
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+}

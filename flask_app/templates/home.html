@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Iron Man Student Portal{% endblock %}
+
+{% block content %}
+<div class="hero-section py-5 text-center">
+    <h1 class="glow-text mb-4" style="font-size: 3.5rem; font-weight: bold;">
+        <span class="text-neon-secondary">⚡ IRON MAN ⚡</span><br>
+        <span class="text-neon-primary">STUDENT PORTAL</span>
+    </h1>
+    
+    <p class="lead text-secondary mb-5" style="font-size: 1.3rem; letter-spacing: 2px;">
+        Advanced Student Management System with AI-Powered Analytics
+    </p>
+    
+    {% if not current_user.is_authenticated %}
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> LOGIN NOW
+            </a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+            </a>
+        </div>
+    {% else %}
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-dashboard"></i> GO TO DASHBOARD
+        </a>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="container mt-5 py-5">
+    <h2 class="text-center mb-5 text-neon-secondary" style="font-size: 2.5rem; letter-spacing: 2px;">
+        SYSTEM FEATURES
+    </h2>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: #ffd700;"></i>
+                    <h4 class="mt-3 text-neon-secondary">Secure Access</h4>
+                    <p>Advanced authentication with encrypted passwords and session management</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-database" style="font-size: 3rem; color: #00d4ff;"></i>
+                    <h4 class="mt-3 text-neon-secondary">Data Management</h4>
+                    <p>Complete student and user database with real-time updates via MySQL</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-bar" style="font-size: 3rem; color: #ff3d00;"></i>
+                    <h4 class="mt-3 text-neon-secondary">Analytics</h4>
+                    <p>Advanced reporting and analytics for student performance tracking</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-mobile-alt" style="font-size: 3rem; color: #00ff00;"></i>
+                    <h4 class="mt-3 text-neon-secondary">Responsive</h4>
+                    <p>Works seamlessly on desktop, tablet, and mobile devices</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-cog" style="font-size: 3rem; color: #ffaa00;"></i>
+                    <h4 class="mt-3 text-neon-secondary">Easy Management</h4>
+                    <p>Simple and intuitive interface for student and profile management</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card border-neon h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-rocket" style="font-size: 3rem; color: #ff0055;"></i>
+                    <h4 class="mt-3 text-neon-secondary">High Performance</h4>
+                    <p>Lightning-fast response times with optimized database queries</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="py-5 text-center border-neon" style="margin-top: 50px; margin-bottom: 50px;">
+    <h3 class="text-neon-secondary mb-4" style="font-size: 2rem;">Ready to Access the Portal?</h3>
+    <p class="lead text-secondary mb-4">Join our advanced student management system today!</p>
+    
+    {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-rocket"></i> GET STARTED
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

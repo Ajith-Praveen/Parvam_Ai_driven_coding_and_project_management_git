@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ session.get('theme', 'light') }}" data-accent="{{ session.get('accent', 'gold') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nala's Recipe{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        {% if session.get('user_id') %}
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Nala's</span>
+            </div>
+            <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        </div>
+        
+        <nav class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem;">
+                <i class="fas fa-utensils"></i>
+                <span>Nala's</span>
+            </div>
+            <ul class="nav-links" style="flex-grow: 0;">
+                <li><a href="{{ url_for('recipes.dashboard') }}" class="{% if request.endpoint == 'recipes.dashboard' and not request.args.get('category') %}active{% endif %}"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('recipes.add_recipe') }}" class="{% if request.endpoint == 'recipes.add_recipe' %}active{% endif %}"><i class="fas fa-plus-circle"></i> Add Recipe</a></li>
+                <li><a href="{{ url_for('recipes.dashboard', category='Favorites') }}" class="{% if request.args.get('category') == 'Favorites' %}active{% endif %}"><i class="fas fa-heart"></i> Favorites</a></li>
+            </ul>
+            
+            {% if global_categories %}
+            <div class="sidebar-categories" style="margin-top: 2rem; flex-grow: 1; overflow-y: auto; overflow-x: hidden;">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; padding-left: 5px;">Categories</p>
+                <ul class="nav-links" style="gap: 5px; flex-grow: 0;">
+                    {% for cat in global_categories %}
+                    <li>
+                        <a href="{{ url_for('recipes.dashboard', category=cat) }}" style="padding: 10px 20px; font-size: 0.95rem; border-radius: 10px;" class="{% if request.args.get('category') == cat %}active{% endif %}">
+                            <i class="fas fa-hashtag"></i> {{ cat }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% else %}
+            <div style="flex-grow: 1;"></div>
+            {% endif %}
+            <div class="theme-selector">
+                <p>Theme</p>
+                <div class="theme-options">
+                    <button class="theme-btn light" onclick="setTheme('light')" title="Light Mode"></button>
+                    <button class="theme-btn dark" onclick="setTheme('dark')" title="Dark Mode"></button>
+                </div>
+                <p>Accent</p>
+                <div class="accent-options">
+                    <button class="accent-btn gold" onclick="setAccent('gold')"></button>
+                    <button class="accent-btn emerald" onclick="setAccent('emerald')"></button>
+                    <button class="accent-btn rose" onclick="setAccent('rose')"></button>
+                    <button class="accent-btn blue" onclick="setAccent('blue')"></button>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <span>{{ session.get('username') }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </nav>
+        {% endif %}
+        
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </main>
+        
+        <!-- Side Panel Overlay -->
+        <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+        <div class="side-panel" id="recipeSidePanel">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+
+        <!-- Custom Confirm Modal -->
+        <div class="custom-confirm-overlay" id="customConfirmOverlay">
+            <div class="custom-confirm-box glassmorphism">
+                <div class="confirm-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <h3 id="confirmTitle">Are you sure?</h3>
+                <p id="confirmMessage">This action cannot be undone.</p>
+                <div class="confirm-actions">
+                    <button class="btn btn-secondary" onclick="closeCustomConfirm()" style="background: transparent; color: var(--text-main); border: 1px solid var(--border-color); padding: 10px 20px; border-radius: 12px; cursor: pointer; transition: all 0.3s;">Cancel</button>
+                    <button class="btn btn-danger" id="confirmAcceptBtn" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3); transition: all 0.3s;">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

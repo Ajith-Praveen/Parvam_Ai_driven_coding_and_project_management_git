@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Iron Man Student Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card border-neon pulse-animation">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-lock"></i> SYSTEM ACCESS
+                </h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" class="form-control" id="username" name="username" 
+                               placeholder="Enter your username" required autofocus>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="remember" name="remember">
+                            <label class="custom-control-label" for="remember">
+                                Remember me
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <p class="mb-0">
+                    Don't have an account? 
+                    <a href="{{ url_for('auth.register') }}" class="text-neon-secondary">
+                        Register here
+                    </a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Demo Credentials -->
+        <div class="card mt-3 border-neon" style="opacity: 0.8;">
+            <div class="card-body">
+                <p class="mb-2">
+                    <small class="text-neon-secondary">
+                        <i class="fas fa-info-circle"></i> Demo Credentials:
+                    </small>
+                </p>
+                <p class="mb-1">
+                    <small>
+                        <strong>Admin:</strong> admin / admin123
+                    </small>
+                </p>
+                <p class="mb-0">
+                    <small>
+                        <strong>Student:</strong> student / student123
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

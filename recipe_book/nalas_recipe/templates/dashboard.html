@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Nala's Recipe{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="welcome-text">
+        <h1>Discover Culinary Excellence</h1>
+        <p>Explore, create, and master beautiful recipes.</p>
+    </div>
+    <div class="search-bar">
+        <form action="{{ url_for('recipes.dashboard') }}" method="GET" class="search-form">
+            <i class="fas fa-search"></i>
+            <input type="text" name="search" placeholder="Search for recipes..." value="{{ search }}">
+            <input type="hidden" name="category" value="{{ category }}">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="category-tabs-container">
+    <div class="category-tabs">
+        <a href="{{ url_for('recipes.dashboard', search=search) }}" class="category-pill {% if not category and category != 'Favorites' %}active{% endif %}">
+            <i class="fas fa-border-all"></i> All
+        </a>
+        <a href="{{ url_for('recipes.dashboard', search=search, category='Favorites') }}" class="category-pill {% if category == 'Favorites' %}active{% endif %}">
+            <i class="fas fa-heart"></i> Favorites
+        </a>
+        {% for cat in categories %}
+        <a href="{{ url_for('recipes.dashboard', category=cat, search=search) }}" class="category-pill {% if category == cat %}active{% endif %}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% if category == 'Favorites' %}
+<h2 class="section-title">Your Favorite Recipes</h2>
+{% else %}
+<h2 class="section-title">Featured Recipes</h2>
+{% endif %}
+
+<div class="recipe-grid">
+    {% for recipe in recipes %}
+        {% if category != 'Favorites' or recipe._id|string in favorites %}
+        <div class="recipe-card glassmorphism" onclick="openRecipePanel('{{ recipe._id }}')">
+            <div class="card-image">
+                {% if recipe.image_id %}
+                    <img src="{{ url_for('recipes.get_image', image_id=recipe.image_id) }}" alt="{{ recipe.name }}" loading="lazy">
+                {% else %}
+                    <!-- Use an unsplash placeholder based on category or name -->
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" alt="{{ recipe.name }}" loading="lazy">
+                {% endif %}
+                <div class="favorite-badge {% if recipe._id|string in favorites %}active{% endif %}" onclick="toggleFavorite(event, '{{ recipe._id }}')">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="category-tag">{{ recipe.category }}</span>
+                <h3>{{ recipe.name }}</h3>
+                <p class="time"><i class="far fa-clock"></i> {{ recipe.time }}</p>
+                <div class="card-action">
+                    <span>Tap to View</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-utensils"></i>
+            <h3>No recipes found</h3>
+            <p>Try adjusting your search or add a new recipe.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

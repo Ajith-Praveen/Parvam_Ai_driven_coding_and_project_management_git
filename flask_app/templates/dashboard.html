@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Iron Man Student Portal{% endblock %}
+
+{% block content %}
+<h1 class="mb-5 glow-text" style="font-size: 2.5rem;">
+    <i class="fas fa-chart-line"></i> SYSTEM DASHBOARD
+</h1>
+
+<!-- Stats Row -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-box">
+            <i class="fas fa-users" style="font-size: 2.5rem; color: #ffd700;"></i>
+            <div class="stat-number">{{ total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-box">
+            <i class="fas fa-user-shield" style="font-size: 2.5rem; color: #ff3d00;"></i>
+            <div class="stat-number">{{ total_users }}</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-box">
+            <i class="fas fa-check-circle" style="font-size: 2.5rem; color: #00ff00;"></i>
+            <div class="stat-number" id="active-count">0</div>
+            <div class="stat-label">Active Students</div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-box">
+            <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: #00d4ff;"></i>
+            <div class="stat-number" id="dept-count">0</div>
+            <div class="stat-label">Departments</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card border-neon">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h4>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('student.create') }}" class="btn btn-primary mr-2 mb-2">
+                    <i class="fas fa-user-plus"></i> Add New Student
+                </a>
+                <a href="{{ url_for('student.index') }}" class="btn btn-secondary mr-2 mb-2">
+                    <i class="fas fa-list"></i> View All Students
+                </a>
+                <a href="{{ url_for('auth.profile') }}" class="btn btn-info mr-2 mb-2">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-neon">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-history"></i> System Status</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-neon-primary">
+                    <i class="fas fa-circle" style="color: #00ff00;"></i>
+                    System is <strong>ONLINE</strong>
+                </p>
+                <p class="text-secondary">
+                    Last sync: <strong id="last-sync">Just now</strong>
+                </p>
+                <p class="text-secondary mb-0">
+                    Welcome back, <strong class="text-neon-secondary">{{ current_user.username }}</strong>!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fetch stats
+    fetch('{{ url_for("student.get_stats") }}')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('active-count').innerText = data.active_students;
+            document.getElementById('dept-count').innerText = data.departments.length;
+        });
+</script>
+{% endblock %}

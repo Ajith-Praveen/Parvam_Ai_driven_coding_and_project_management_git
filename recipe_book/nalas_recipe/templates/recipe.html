@@ -1,0 +1,136 @@
+<div class="panel-header">
+    <button class="close-btn" onclick="closeRecipePanel()"><i class="fas fa-times"></i></button>
+    <div class="panel-actions">
+        {% if recipe.user_id == session.user_id %}
+        <a href="{{ url_for('recipes.edit_recipe', recipe_id=recipe._id) }}" class="action-btn" title="Edit Recipe">
+            <i class="fas fa-edit"></i>
+        </a>
+        <form id="deleteForm-{{ recipe._id }}" action="{{ url_for('recipes.delete_recipe', recipe_id=recipe._id) }}" method="POST" style="display:none;"></form>
+        <button type="button" class="action-btn" title="Delete Recipe" style="color: #e74c3c;" onclick="showCustomConfirm('Delete Recipe', 'Are you sure you want to permanently delete \'{{ recipe.name|escape }}\'? This action cannot be undone.', 'deleteForm-{{ recipe._id }}')">
+            <i class="fas fa-trash"></i>
+        </button>
+        {% endif %}
+        <button class="action-btn {% if is_favorite %}active{% endif %}" onclick="toggleFavorite(event, '{{ recipe._id }}')" title="Favorite">
+            <i class="fas fa-heart"></i>
+        </button>
+        <a href="{{ url_for('recipes.export_pdf', recipe_id=recipe._id) }}" target="_blank" class="action-btn" title="Export PDF">
+            <i class="fas fa-file-pdf"></i>
+        </a>
+    </div>
+</div>
+
+<div class="panel-image">
+    {% if recipe.image_id %}
+        <img src="{{ url_for('recipes.get_image', image_id=recipe.image_id) }}" alt="{{ recipe.name }}">
+    {% else %}
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="{{ recipe.name }}">
+    {% endif %}
+</div>
+
+<div class="panel-content">
+    <div class="recipe-meta">
+        <span class="category-tag">{{ recipe.category }}</span>
+        <span class="time-tag"><i class="far fa-clock"></i> {{ recipe.time }}</span>
+    </div>
+    
+    <h2 class="recipe-title">{{ recipe.name }}</h2>
+    
+    <div class="recipe-controls">
+        {% if recipe.variants and recipe.variants|length > 1 %}
+        <div class="control-group">
+            <label>Variant</label>
+            <select id="variantSelector" onchange="updateRecipeView()">
+                {% for variant in recipe.variants %}
+                <option value="{{ loop.index0 }}">{{ variant.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% else %}
+        <input type="hidden" id="variantSelector" value="0">
+        {% endif %}
+        <div class="control-group">
+            <label>Servings</label>
+            <div class="number-input">
+                <button onclick="changeServings(-1)"><i class="fas fa-minus"></i></button>
+                <input type="number" id="servingsInput" value="1" min="1" max="50" onchange="updateRecipeView()">
+                <button onclick="changeServings(1)"><i class="fas fa-plus"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="recipe-sections">
+        <div class="ingredients-section">
+            <h3>Ingredients</h3>
+            <ul id="ingredientsList" class="ingredients-list">
+                <!-- Populated by JS -->
+            </ul>
+        </div>
+        
+        <div class="steps-section">
+            <h3>Cooking Instructions</h3>
+            <ol id="stepsList" class="steps-list">
+                <!-- Populated by JS -->
+            </ol>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Store recipe data for JS to use
+    // Store recipe data safely using Jinja's tojson filter to avoid quote escaping issues
+    window.currentRecipeData = {
+        variants: [
+            {% if recipe.variants %}
+                {% for variant in recipe.variants %}
+                {
+                    name: {{ variant.name | tojson | safe }},
+                    is_modifier: {{ 'true' if variant.is_modifier else 'false' }},
+                    {% if variant.is_modifier %}
+                        extra_ingredients: {{ variant.extra_ingredients | default([]) | tojson | safe }},
+                        extra_steps: {{ variant.extra_steps | default([]) | tojson | safe }}
+                    {% else %}
+                        sections: [
+                            {% if variant.sections %}
+                                {% for sec in variant.sections %}
+                                {
+                                    name: {{ sec.name | tojson | safe }},
+                                    ingredients: {{ sec.ingredients | default([]) | tojson | safe }},
+                                    steps: {{ sec.steps | default([]) | tojson | safe }}
+                                }{% if not loop.last %},{% endif %}
+                                {% endfor %}
+                            {% else %}
+                                {
+                                    name: "Main",
+                                    ingredients: {{ variant.ingredients | default([]) | tojson | safe }},
+                                    steps: {{ variant.steps | default([]) | tojson | safe }}
+                                }
+                            {% endif %}
+                        ]
+                    {% endif %}
+                }{% if not loop.last %},{% endif %}
+                {% endfor %}
+            {% elif recipe.sections %}
+                {
+                    name: "Standard",
+                    is_modifier: false,
+                    sections: {{ recipe.sections | tojson | safe }}
+                }
+            {% else %}
+                {
+                    name: "Standard",
+                    is_modifier: false,
+                    sections: [
+                        {
+                            name: "Main",
+                            ingredients: {{ recipe.ingredients | default([]) | tojson | safe }},
+                            steps: {{ recipe.steps | default([]) | tojson | safe }}
+                        }
+                    ]
+                }
+            {% endif %}
+        ]
+    };
+    
+    // Initialize view
+    updateRecipeView();
+</script>

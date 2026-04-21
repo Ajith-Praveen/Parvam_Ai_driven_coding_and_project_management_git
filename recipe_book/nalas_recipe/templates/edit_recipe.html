@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Recipe - Nala's Recipe{% endblock %}
+
+{% block content %}
+<div class="add-recipe-container">
+    <div class="form-card glassmorphism">
+        <h2>Edit Recipe</h2>
+        <p>Update your culinary masterpiece.</p>
+        
+        <form method="POST" action="{{ url_for('recipes.edit_recipe', recipe_id=recipe._id) }}" enctype="multipart/form-data" class="recipe-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Recipe Name</label>
+                    <input type="text" name="name" required value="{{ recipe.name }}">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category" required value="{{ recipe.category }}">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Cooking Time</label>
+                    <input type="text" name="time" required value="{{ recipe.time }}">
+                </div>
+                <div class="form-group">
+                    <label>Dish Image (Leave blank to keep current)</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+            </div>
+            
+            <div id="sections-container">
+                <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Standard Recipe</h3>
+                {% for var in variants %}
+                    {% if not var.is_modifier %}
+                        {% for section in var.sections %}
+                        <div class="recipe-section glassmorphism" style="padding: 20px; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <input type="text" class="section-name" placeholder="Section Name" required value="{{ section.name }}" style="flex: 1; margin-right: 15px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main);">
+                                <button type="button" onclick="removeSection(this)" style="padding: 10px 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Ingredients (per 1 person)</label>
+                                <p class="help-text">Format: Ingredient Name - Quantity</p>
+                                <textarea class="section-ingredients" rows="4" required>{{ section.ingredients_text }}</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Cooking Steps</label>
+                                <p class="help-text">One step per line</p>
+                                <textarea class="section-steps" rows="5" required>{{ section.steps_text }}</textarea>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            <button type="button" onclick="addSection()" style="width: 100%; margin-bottom: 35px; background: transparent; border: 2px dashed var(--accent); color: var(--text-main); padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; font-family: var(--font-primary); transition: all 0.3s;"><i class="fas fa-plus"></i> Add Another Preparation Section</button>
+            
+            <div id="variants-container">
+                <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Recipe Variants (Optional)</h3>
+                {% for var in variants %}
+                    {% if var.is_modifier %}
+                    <div class="modifier-variant glassmorphism" style="padding: 20px; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--secondary);">
+                        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <input type="text" class="variant-name" placeholder="Variant Name" required value="{{ var.name }}" style="flex: 1; margin-right: 15px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main);">
+                            <button type="button" onclick="this.closest('.modifier-variant').remove()" style="padding: 10px 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="form-group">
+                            <label>Extra / Override Ingredients</label>
+                            <p class="help-text">These override standard ingredients with the same name, or add new ones.</p>
+                            <textarea class="variant-ingredients" rows="3" placeholder="Chili Powder - 2 tbsp">{{ var.ingredients_text }}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Extra Steps</label>
+                            <textarea class="variant-steps" rows="3" placeholder="Add extra chili powder during boiling.">{{ var.steps_text }}</textarea>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            <button type="button" onclick="addVariant()" style="width: 100%; margin-bottom: 25px; background: transparent; border: 2px dashed var(--secondary); color: var(--text-main); padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; font-family: var(--font-primary); transition: all 0.3s;"><i class="fas fa-plus"></i> Add a Variant (e.g. Spicier, Creamier)</button>
+
+            <input type="hidden" name="variants_data" id="variants_data">
+            <button type="submit" class="btn btn-primary btn-large">Update Recipe</button>
+            <a href="{{ url_for('recipes.dashboard') }}" class="btn btn-secondary btn-block" style="text-align: center; display: block; margin-top: 10px; background: transparent; border: 1px solid var(--accent); color: var(--text-main); border-radius: 20px; padding: 15px;">Cancel</a>
+        </form>
+    </div>
+</div>
+
+<script>
+function addSection() {
+    const container = document.getElementById('sections-container');
+    const template = `
+        <div class="recipe-section glassmorphism" style="padding: 20px; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border-color); animation: fadeInDown 0.4s ease-out;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <input type="text" class="section-name" placeholder="Section Name (e.g. Sambar)" required style="flex: 1; margin-right: 15px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main);">
+                <button type="button" onclick="removeSection(this)" style="padding: 10px 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-group">
+                <label>Ingredients (per 1 person)</label>
+                <textarea class="section-ingredients" rows="4" required placeholder="Dal - 50g"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Cooking Steps</label>
+                <textarea class="section-steps" rows="5" required placeholder="Boil dal."></textarea>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', template);
+}
+
+function removeSection(btn) {
+    const sections = document.querySelectorAll('#sections-container .recipe-section');
+    if (sections.length > 1) {
+        btn.closest('.recipe-section').remove();
+    } else {
+        alert("You must have at least one preparation section.");
+    }
+}
+
+function addVariant() {
+    const container = document.getElementById('variants-container');
+    const template = `
+        <div class="modifier-variant glassmorphism" style="padding: 20px; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--secondary); animation: fadeInDown 0.4s ease-out;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <input type="text" class="variant-name" placeholder="Variant Name (e.g. Spicier, Creamier)" required style="flex: 1; margin-right: 15px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main);">
+                <button type="button" onclick="this.closest('.modifier-variant').remove()" style="padding: 10px 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-group">
+                <label>Extra / Override Ingredients</label>
+                <p class="help-text">These override standard ingredients with the same name, or add new ones.</p>
+                <textarea class="variant-ingredients" rows="3" placeholder="Chili Powder - 2 tbsp"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Extra Steps</label>
+                <textarea class="variant-steps" rows="3" placeholder="Add extra chili powder during boiling."></textarea>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', template);
+}
+
+document.querySelector('.recipe-form').addEventListener('submit', function(e) {
+    const variants = [];
+    
+    // 1. Compile Standard Variant
+    const standardSections = [];
+    document.querySelectorAll('#sections-container .recipe-section').forEach(sec => {
+        standardSections.push({
+            name: sec.querySelector('.section-name').value,
+            ingredients_raw: sec.querySelector('.section-ingredients').value,
+            steps_raw: sec.querySelector('.section-steps').value
+        });
+    });
+    
+    variants.push({
+        name: "Standard",
+        is_modifier: false,
+        sections: standardSections
+    });
+    
+    // 2. Compile Modifier Variants
+    document.querySelectorAll('#variants-container .modifier-variant').forEach(varNode => {
+        variants.push({
+            name: varNode.querySelector('.variant-name').value,
+            is_modifier: true,
+            ingredients_raw: varNode.querySelector('.variant-ingredients').value,
+            steps_raw: varNode.querySelector('.variant-steps').value
+        });
+    });
+    
+    document.getElementById('variants_data').value = JSON.stringify(variants);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div class="card p-3">
+  <h4>Generate Reports</h4>
+  <p>
+    <a class="btn btn-outline-light" href="/reports/export/csv">Export CSV</a>
+    <a class="btn btn-outline-light" href="/reports/export/excel">Export Excel</a>
+    <a class="btn btn-outline-light" href="/reports/export/pdf">Export PDF</a>
+  </p>
+</div>
+{% endblock %}
