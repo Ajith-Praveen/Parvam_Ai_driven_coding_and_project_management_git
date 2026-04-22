@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- STEP 1: Upload Form -->
+    <section id="checkerUploadSection" class="hero fade-in">
+        <h1>
+            ATS <span class="text-gradient">Resume Checker</span>
+        </h1>
+        <p>
+            Upload your resume and enter the career field you're applying for. We'll scan every section, show you exactly where you're losing points, and tell you what to fix for a top-notch ATS score.
+        </p>
+
+        <div class="glass-panel" style="padding: 40px; width: 100%; max-width: 600px;">
+            <form id="checkerForm">
+                <div class="form-group" style="text-align: left;">
+                    <label for="checkerCareerField">Career Field / Job Title</label>
+                    <input type="text" id="checkerCareerField" class="input-field" placeholder="e.g. Data Analyst, Software Engineer" required>
+                </div>
+
+                <div class="form-group" style="text-align: left; margin-top: 24px;">
+                    <label>Upload Your Resume (PDF)</label>
+                    <div class="upload-zone" id="checkerDropZone" onclick="document.getElementById('checkerFileUpload').click()">
+                        <input type="file" id="checkerFileUpload" style="display: none;" accept=".pdf" required>
+                        <div id="checkerUploadContent">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" style="margin-bottom: 16px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p style="color: var(--text-secondary);">Drag & drop your resume here, or click to browse</p>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px;">Supports PDF</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="checkerSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 24px; font-size: 1.1rem;">
+                    <span id="checkerBtnText">Check My Resume &rarr;</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- STEP 2: ATS Results -->
+    <section id="checkerResultSection" style="display: none; padding: 40px 0;" class="fade-in">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 2.5rem;">Your resume scored <span class="score-grade-letter" id="gradeLetter"></span></h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 16px auto;">
+                Here's a detailed breakdown of every section we reviewed, the issues we found, and how many points you lost for each one.
+            </p>
+        </div>
+
+        <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+            <!-- Score Circle -->
+            <div class="glass-panel" style="padding: 40px; flex: 0 0 320px; text-align: center;">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="mainScoreCircle" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text id="mainScoreText" x="18" y="21.5" class="percentage">0</text>
+                </svg>
+                <p style="margin-top: 16px; color: var(--text-secondary);">out of 100</p>
+                
+                <button class="btn btn-secondary" style="margin-top: 24px;" onclick="document.getElementById('checkerResultSection').style.display='none'; document.getElementById('checkerUploadSection').style.display='flex';">
+                    &larr; Check Another Resume
+                </button>
+            </div>
+
+            <!-- Section Breakdown -->
+            <div style="flex: 1; min-width: 400px;" id="breakdownContainer">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+.score-grade-letter {
+    font-weight: 800;
+    font-size: 3rem;
+}
+
+.breakdown-card {
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+}
+.breakdown-card:hover {
+    transform: translateX(4px);
+}
+.breakdown-card.status-pass {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: var(--success);
+}
+.breakdown-card.status-warning {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: var(--warning);
+}
+.breakdown-card.status-fail {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: var(--danger);
+}
+
+.breakdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.breakdown-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+.breakdown-score {
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+.breakdown-score.pass { background: rgba(16,185,129,0.15); color: var(--success); }
+.breakdown-score.warning { background: rgba(245,158,11,0.15); color: var(--warning); }
+.breakdown-score.fail { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+.issue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+.issue-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+</style>
+{% endblock %}

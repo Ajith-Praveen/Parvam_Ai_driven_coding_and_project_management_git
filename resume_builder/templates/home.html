@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <section class="hero fade-in">
+        <h1>
+            Crack the <span class="text-gradient">ATS System</span><br />
+            Land Your Dream Job.
+        </h1>
+        <p>
+            Upload your existing resume, enter your target role, and let our AI upgrade it.
+            Get a perfect ATS score and beautiful PDF export.
+        </p>
+
+        <div class="glass-panel" style="padding: 40px; width: 100%; max-width: 600px;">
+            <form id="uploadForm">
+                <div class="form-group" style="text-align: left;">
+                    <label for="jobRole">Target Job Role</label>
+                    <input type="text" id="jobRole" class="input-field" placeholder="e.g. Senior Frontend Engineer" required>
+                </div>
+
+                <div class="form-group" style="text-align: left; margin-top: 24px;">
+                    <label>Upload Current Resume (Optional)</label>
+                    <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileUpload').click()">
+                        <input type="file" id="fileUpload" style="display: none;" accept=".pdf,.doc,.docx">
+                        <div id="uploadContent">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" style="margin-bottom: 16px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p style="color: var(--text-secondary);">Drag & drop your resume here, or click to browse</p>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px;">Supports PDF, DOCX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; margin-top: 24px; font-size: 1.1rem;">
+                    <span id="btnText">Build & Upgrade Resume &rarr;</span>
+                </button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 1500px; width: 100%;">
+    <div class="builder-layout">
+        <aside class="sidebar fade-in">
+            <div class="glass-panel" style="padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>Builder</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="saveResume()" style="padding: 8px 12px;" title="Save to Database">
+                            Save
+                        </button>
+                        <button class="btn btn-primary" onclick="exportPDF()" style="padding: 8px 12px;">
+                            PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 style="margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Personal Info</h4>
+                    <div class="form-group">
+                        <input type="text" id="editName" class="input-field" placeholder="Full Name" oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="editTitle" class="input-field" placeholder="Job Title" oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="editEmail" class="input-field" placeholder="Email" oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="editPhone" class="input-field" placeholder="Phone" oninput="updatePreview()">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 style="margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Summary</h4>
+                    <textarea id="editSummary" class="input-field" placeholder="Professional summary..." oninput="updatePreview()"></textarea>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <h4 style="margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Skills</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px;">Comma-separated (Auto-extracted from projects!)</p>
+                    <textarea id="editSkills" class="input-field" placeholder="JavaScript, Python, React..." oninput="updatePreview()"></textarea>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); margin-bottom: 12px; padding-bottom: 8px;">
+                        <h4 style="margin: 0;">Projects</h4>
+                        <button class="btn btn-secondary" onclick="addProject()" style="padding: 4px 8px; font-size: 0.8rem;">+ Add</button>
+                    </div>
+                    <div id="projectsContainer"></div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); margin-bottom: 12px; padding-bottom: 8px;">
+                        <h4 style="margin: 0;">Experience</h4>
+                        <button class="btn btn-secondary" onclick="addExperience()" style="padding: 4px 8px; font-size: 0.8rem;">+ Add</button>
+                    </div>
+                    <div id="experienceContainer"></div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); margin-bottom: 12px; padding-bottom: 8px;">
+                        <h4 style="margin: 0;">Education</h4>
+                        <button class="btn btn-secondary" onclick="addEducation()" style="padding: 4px 8px; font-size: 0.8rem;">+ Add</button>
+                    </div>
+                    <div id="educationContainer"></div>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="resume-preview-container fade-in">
+            <div class="resume-document" id="resumePreview">
+                <div class="res-header">
+                    <h1 id="previewName">Your Name</h1>
+                    <p class="res-subtitle" id="previewTitle"></p>
+                    <p class="res-contact" id="previewContact"></p>
+                </div>
+
+                <div class="res-grid">
+                    <div class="res-col-left">
+                        <div class="res-section-title">Summary</div>
+                        <div class="res-text" id="previewSummary"></div>
+
+                        <div class="res-section-title">Technical Skills</div>
+                        <div class="res-skills-list" id="previewSkills"></div>
+
+                        <div class="res-section-title">Education</div>
+                        <div id="previewEducation"></div>
+                    </div>
+
+                    <div class="res-col-right">
+                        <div class="res-section-title">Work Experience</div>
+                        <div id="previewExperience"></div>
+
+                        <div class="res-section-title">Projects</div>
+                        <div id="previewProjects"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<style>
+.item-card {
+    background: rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    position: relative;
+}
+[data-theme="light"] .item-card { background: rgba(255,255,255,0.5); }
+.remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+{% endblock %}

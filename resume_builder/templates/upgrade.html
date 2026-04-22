@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- STEP 1: Upload Form -->
+    <section id="upgradeUploadSection" class="hero fade-in">
+        <h1>
+            Upgrade to a <span class="text-gradient">Top-Scoring</span> Resume
+        </h1>
+        <p>
+            Upload your current resume and tell us the role you're targeting. We'll parse every section, enhance weak areas, inject ATS-friendly keywords, and show you the complete upgraded document ready for export.
+        </p>
+
+        <div class="glass-panel" style="padding: 40px; width: 100%; max-width: 600px;">
+            <form id="upgradeForm">
+                <div class="form-group" style="text-align: left;">
+                    <label for="upgradeJobRole">Target Job Role</label>
+                    <input type="text" id="upgradeJobRole" class="input-field" placeholder="e.g. Full Stack Developer" required>
+                </div>
+
+                <div class="form-group" style="text-align: left; margin-top: 24px;">
+                    <label>Upload Your Resume (PDF)</label>
+                    <div class="upload-zone" id="upgradeDropZone" onclick="document.getElementById('upgradeFileUpload').click()">
+                        <input type="file" id="upgradeFileUpload" style="display: none;" accept=".pdf" required>
+                        <div id="upgradeUploadContent">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" style="margin-bottom: 16px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p style="color: var(--text-secondary);">Drag & drop your resume here, or click to browse</p>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px;">Supports PDF</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="upgradeSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 24px; font-size: 1.1rem;">
+                    <span id="upgradeBtnText">Upgrade My Resume &rarr;</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- STEP 2: Full Upgraded Resume View -->
+    <section id="upgradeResultSection" style="display: none; padding: 40px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <div>
+                <h2>Your <span class="text-gradient">Upgraded</span> Resume</h2>
+                <p style="color: var(--text-secondary); margin-top: 4px;">Review the full upgraded resume below. If you're happy, export it to PDF.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="btn btn-secondary" onclick="document.getElementById('upgradeResultSection').style.display='none'; document.getElementById('upgradeUploadSection').style.display='flex';">
+                    &larr; Upload Another
+                </button>
+                <button class="btn btn-primary" onclick="exportUpgradedPDF()">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="resume-preview-container" style="min-height: 800px;">
+            <div class="resume-document" id="upgradedResumePreview">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
